@@ -9,6 +9,7 @@ use App\Http\Controllers\EventBannerController;
 use App\Http\Controllers\GeoLocationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\OnThisDayController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PageSeoController;
 use App\Http\Controllers\PollController;
@@ -67,6 +68,7 @@ Route::get('/page-seo/{name}', [PageSeoController::class, 'get']);
 
 Route::get('/popover-add/active', [PopoverAddController::class, 'active']);
 Route::get('/event-banner/{name}', [EventBannerController::class, 'show']);
+Route::get('/on-this-day/latest', [OnThisDayController::class, 'latest']);
 Route::get('/employees', [EmployeeController::class, 'index']);
 
 Route::get('/sitemap', [SitemapController::class, 'index']);

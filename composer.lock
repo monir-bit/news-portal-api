@@ -3758,16 +3758,16 @@
         },
         {
             "name": "rakibmiah99/agamirsomoy-shared-cache",
-            "version": "v1.2.2",
+            "version": "v1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rakibmiah99/agamirsomoy-shared-cache.git",
-                "reference": "c448768d393d3ee93d8dd213b3135ae1186e368b"
+                "reference": "3f4c7b9b78c45c861547cfea035480bbf87fbda1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rakibmiah99/agamirsomoy-shared-cache/zipball/c448768d393d3ee93d8dd213b3135ae1186e368b",
-                "reference": "c448768d393d3ee93d8dd213b3135ae1186e368b",
+                "url": "https://api.github.com/repos/rakibmiah99/agamirsomoy-shared-cache/zipball/3f4c7b9b78c45c861547cfea035480bbf87fbda1",
+                "reference": "3f4c7b9b78c45c861547cfea035480bbf87fbda1",
                 "shasum": ""
             },
             "require": {
@@ -3801,9 +3801,9 @@
             "description": "Shared Redis cache + dependency-based invalidation utilities for the Agamirsomoy news platform Laravel applications",
             "support": {
                 "issues": "https://github.com/rakibmiah99/agamirsomoy-shared-cache/issues",
-                "source": "https://github.com/rakibmiah99/agamirsomoy-shared-cache/tree/v1.2.2"
+                "source": "https://github.com/rakibmiah99/agamirsomoy-shared-cache/tree/v1.3.0"
             },
-            "time": "2026-08-22T19:45:22+00:00"
+            "time": "2026-12-23T12:00:52+00:00"
         },
         {
             "name": "ralouphie/getallheaders",
