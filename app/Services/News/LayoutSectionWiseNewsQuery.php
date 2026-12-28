@@ -5,6 +5,7 @@ namespace App\Services\News;
 use App\Http\Resources\NewsListResource;
 use App\Models\LayoutSection;
 use App\Models\LayoutSectionNews;
+use App\Support\PortalDateHelper;
 use Illuminate\Support\Collection;
 use Rakibmiah99\AgamirsomoySharedCache\CacheKey;
 use Rakibmiah99\AgamirsomoySharedCache\CacheTags;
@@ -46,6 +47,7 @@ class LayoutSectionWiseNewsQuery
             ->where('layout_section_news.layout_section_id', $layoutSection->id)
             ->whereNull('news.deleted_at')
             ->where('news.published', true)
+            ->where('news.date', '<=', PortalDateHelper::now())
             ->when($limit, fn ($q, $limit) => $q->limit($limit))
             ->orderBy('layout_section_news.position', 'ASC')
             ->get()
@@ -85,6 +87,7 @@ class LayoutSectionWiseNewsQuery
             ->where('layout_section_news.layout_section_id', $layoutSection->id)
             ->whereNull('news.deleted_at')
             ->where('news.published', true)
+            ->where('news.date', '<=', PortalDateHelper::now())
             ->orderByDesc('news.live_news')
             ->orderBy('layout_section_news.position', 'ASC')
             ->when($limit, fn ($q) => $q->limit($limit))

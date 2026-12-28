@@ -40,10 +40,7 @@ class MostReadNewsByCategoryQuery
 
         $mostReadIds = NewsRead::query()
             ->whereHas('news', function ($nQ) {
-                $nQ->where('published', true)->whereBetween('date', [
-                    PortalDateHelper::yesterdayStart(),
-                    PortalDateHelper::now(),
-                ]);
+                $nQ->published()->where('date', '>=', PortalDateHelper::yesterdayStart());
             })
             ->select('news_id')
             ->whereIn('category_id', $childrenCategoryIds)

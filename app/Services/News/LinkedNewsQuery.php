@@ -11,7 +11,7 @@ class LinkedNewsQuery
     public function handle(int $newsId): AnonymousResourceCollection
     {
         $news = LinkedNews::where('main_news_id', $newsId)
-            ->whereHas('linkedArticle', fn ($news) => $news->where('published', true))
+            ->whereHas('linkedArticle', fn ($news) => $news->published())
             ->with('linkedArticle.category.parentRecursive')
             ->orderByDesc('created_at')
             ->get()

@@ -21,6 +21,7 @@ use App\Services\News\MostReadNewsByCategoryQuery;
 use App\Services\News\MostReadNewsQuery;
 use App\Services\News\NewsReadService;
 use App\Services\News\NewsTimelinesQuery;
+use App\Support\PortalDateHelper;
 use App\Support\SeoHelper;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -50,7 +51,7 @@ class NewsController extends Controller
             CacheKey::newsDetails($slug),
             [CacheTags::newsBySlug($slug)],
             fn () => News::where('slug_key', $slug)
-                ->where('published', true)
+                ->published()
                 ->with([
                     'newsSeo',
                     'category.parentRecursive',
@@ -154,7 +155,7 @@ class NewsController extends Controller
                         $query->whereIn('category_id', $childrenCategoryIds);
                     })
                     ->with('category.parentRecursive')
-                    ->where('published', true)
+                    ->published()
                     ->orderByDesc('date');
 
                 $news = (clone $newsQuery)->limit(15)->get();
@@ -416,7 +417,7 @@ class NewsController extends Controller
 
     public function latestNews(): AnonymousResourceCollection
     {
-        $news = News::where('published', true)
+        $news = News::published()
             ->with('category.parentRecursive')
             ->orderByDesc('date')
             ->cursorPaginate(20);
@@ -434,6 +435,7 @@ class NewsController extends Controller
 
         $news = News::search($query)
             ->where('published', true)
+            ->where('date', '<=', PortalDateHelper::now()->timestamp)
             ->orderBy('date', 'desc')
             ->query(function ($builder) {
                 $builder->with('category.parentRecursive');
@@ -446,7 +448,7 @@ class NewsController extends Controller
     public function newsByTags(string $name, Request $request): AnonymousResourceCollection|JsonResponse
     {
         $tag = Tag::where('slug', $name)->firstOrFail();
-        $news = News::where('published', true)
+        $news = News::published()
             ->whereHas('tags', function ($q) use ($name) {
                 $q->where('slug', $name);
             })
@@ -482,7 +484,7 @@ class NewsController extends Controller
         // default/first-page view (no cursor) is cache-eligible.
         if ($request->has('cursor')) {
             $newsQuery = News::query()
-                ->where('published', true)
+                ->published()
                 ->whereHas('authors', function ($q) use ($author) {
                     $q->where('authors.id', $author->id);
                 })
@@ -498,7 +500,7 @@ class NewsController extends Controller
             [CacheTags::author($author->id)],
             function () use ($author) {
                 $newsQuery = News::query()
-                    ->where('published', true)
+                    ->published()
                     ->whereHas('authors', function ($q) use ($author) {
                         $q->where('authors.id', $author->id);
                     })
@@ -535,7 +537,7 @@ class NewsController extends Controller
         return News::query()
             ->select(NewsListResource::NEWS_COLUMNS)
             ->whereIn('category_id', $categoryIds)
-            ->where('published', true)
+            ->published()
             ->with([
                 'category' => fn ($q) => $q->select(NewsListResource::CATEGORY_COLUMNS),
                 'category.parentRecursive' => fn ($q) => $q->select(NewsListResource::CATEGORY_COLUMNS),
@@ -559,7 +561,7 @@ class NewsController extends Controller
         return News::query()
             ->select(NewsListResource::NEWS_COLUMNS)
             ->whereIn('category_id', $childrenCategoryIds)
-            ->where('published', true)
+            ->published()
             ->with([
                 'category' => fn ($q) => $q->select(NewsListResource::CATEGORY_COLUMNS),
                 'category.parentRecursive' => fn ($q) => $q->select(NewsListResource::CATEGORY_COLUMNS),
@@ -595,8 +597,10 @@ class NewsController extends Controller
         if ($visitorId && $slug_key) {
             $news = News::where('slug_key', $slug_key)->first();
             $newsReadService->read($news, $visitorId);
+
             return null;
         }
+
         return null;
     }
 }

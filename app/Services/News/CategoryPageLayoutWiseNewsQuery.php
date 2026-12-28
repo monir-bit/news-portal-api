@@ -29,7 +29,7 @@ class CategoryPageLayoutWiseNewsQuery
         $query = CategoryPageLayoutNews::with('news.category.parentRecursive')
             ->where('category_page_layout_id', $layout->id)
             ->whereHas('news', function ($q) {
-                $q->where('published', true);
+                $q->published();
             })
             ->orderBy('position', 'ASC');
 

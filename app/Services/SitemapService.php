@@ -26,7 +26,7 @@ class SitemapService
         $offset = ($page - 1) * $perPage;
 
         $news = News::query()
-            ->where('published', true)
+            ->published()
             ->select(['id', 'slug_key', 'category_id', 'created_at', 'updated_at'])
             ->with('category.parentRecursive')
             ->orderBy('id')
@@ -46,7 +46,7 @@ class SitemapService
      */
     public function getPostsTotalCount(): int
     {
-        return News::query()->where('published', true)->count();
+        return News::query()->published()->count();
     }
 
     /**
@@ -67,7 +67,7 @@ class SitemapService
     public function getTags(): array
     {
         return Tag::query()
-            ->whereHas('news', fn ($q) => $q->where('published', true))
+            ->whereHas('news', fn ($q) => $q->published())
             ->pluck('name')
             ->unique()
             ->values()
@@ -120,7 +120,7 @@ class SitemapService
         $cutoff = now()->subHours(48);
 
         $news = News::query()
-            ->where('published', true)
+            ->published()
             ->where('created_at', '>=', $cutoff)
             ->select(['id', 'slug_key', 'title', 'category_id', 'created_at'])
             ->with('category.parentRecursive')

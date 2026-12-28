@@ -5,6 +5,7 @@ namespace App\Services\News;
 use App\Http\Resources\NewsListResource;
 use App\Models\SpecialSegment;
 use App\Models\SpecialSegmentNews;
+use App\Support\PortalDateHelper;
 
 class SpecialSegmentNewsQuery
 {
@@ -28,6 +29,7 @@ class SpecialSegmentNewsQuery
                 ])
                 ->where('special_segment_news.special_segment_id', $segment->id)
                 ->where('news.published', true)
+                ->where('news.date', '<=', PortalDateHelper::now())
                 ->orderBy('special_segment_news.position', 'asc')
                 ->limit($limit)
                 ->get()

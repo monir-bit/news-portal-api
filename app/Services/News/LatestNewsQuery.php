@@ -60,7 +60,7 @@ class LatestNewsQuery
             ->where('news.published', true)
             ->whereBetween('news.date', [
                 PortalDateHelper::todayStart(),
-                PortalDateHelper::todayEnd(),
+                PortalDateHelper::now(),
             ])
             ->orderByDesc('news.date')
             ->offset($offset)

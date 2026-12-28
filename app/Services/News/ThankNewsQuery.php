@@ -5,6 +5,7 @@ namespace App\Services\News;
 use App\Http\Resources\NewsListResource;
 use App\Models\LayoutSection;
 use App\Models\LayoutSectionNews;
+use App\Support\PortalDateHelper;
 use Rakibmiah99\AgamirsomoySharedCache\CacheKey;
 use Rakibmiah99\AgamirsomoySharedCache\CacheTags;
 use Rakibmiah99\AgamirsomoySharedCache\SharedCache;
@@ -54,6 +55,7 @@ class ThankNewsQuery
             ->where('layout_section_news.layout_section_id', $layoutSection->id)
             ->whereNull('news.deleted_at')
             ->where('news.published', true)
+            ->where('news.date', '<=', PortalDateHelper::now())
             ->orderBy('layout_section_news.position', 'ASC')
             ->first();
 

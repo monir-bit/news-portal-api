@@ -88,7 +88,6 @@ class News extends Model
         ];
     }
 
-
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
@@ -187,9 +186,17 @@ class News extends Model
         return $this->hasOne(NewsSeo::class);
     }
 
+    /**
+     * Published AND due (date <= now) - a future-dated `date` keeps a
+     * published=true news hidden until its scheduled time arrives.
+     */
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('published', true);
+        $table = $query->getModel()->getTable();
+
+        return $query
+            ->where("{$table}.published", true)
+            ->where("{$table}.date", '<=', PortalDateHelper::now());
     }
 
     /**
@@ -207,10 +214,7 @@ class News extends Model
     {
         $mostReadIds = NewsRead::query()
             ->select('news_id')
-            ->whereHas('news', fn (Builder $q) => $q->published()->whereBetween('date', [
-                PortalDateHelper::subDay(),
-                PortalDateHelper::now(),
-            ]))
+            ->whereHas('news', fn (Builder $q) => $q->published()->where('date', '>=', PortalDateHelper::subDay()))
             ->when($categoryIds, fn (Builder $q) => $q->whereIn('category_id', $categoryIds))
             ->groupBy('news_id')
             ->orderByRaw('COUNT(*) DESC')

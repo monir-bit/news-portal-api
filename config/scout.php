@@ -147,6 +147,7 @@ return [
             'news' => [
                 'filterableAttributes' => [
                     'published',
+                    'date',
                 ],
 
                 'sortableAttributes' => [

@@ -4,6 +4,7 @@ namespace App\Services\News;
 
 use App\Http\Resources\NewsListResource;
 use App\Models\News;
+use App\Support\PortalDateHelper;
 use Rakibmiah99\AgamirsomoySharedCache\CacheKey;
 use Rakibmiah99\AgamirsomoySharedCache\CacheTags;
 use Rakibmiah99\AgamirsomoySharedCache\SharedCache;
@@ -41,6 +42,7 @@ class HeaderNewsQuery
             ->join('news_tag_mappings', 'news_tag_mappings.news_id', '=', 'news.id')
             ->join('tags', 'tags.id', '=', 'news_tag_mappings.tag_id')
             ->where('news.published', true)
+            ->where('news.date', '<=', PortalDateHelper::now())
             ->where('tags.slug', $tagSlug)
             ->with([
                 'category' => fn ($q) => $q->select(NewsListResource::CATEGORY_COLUMNS),

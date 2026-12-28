@@ -36,7 +36,7 @@ class MarqueNewsQuery
         $news = News::query()
             ->select(NewsListResource::NEWS_COLUMNS)
             ->whereIn('id', MarqueNews::query()->select('news_id'))
-            ->where('published', true)
+            ->published()
             ->with([
                 'category' => fn ($q) => $q->select(NewsListResource::CATEGORY_COLUMNS),
                 'category.parentRecursive' => fn ($q) => $q->select(NewsListResource::CATEGORY_COLUMNS),

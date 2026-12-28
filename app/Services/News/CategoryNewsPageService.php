@@ -47,7 +47,7 @@ class CategoryNewsPageService
         return News::query()
             ->whereIn('category_id', $categoryIds)
             ->with('category.parentRecursive')
-            ->where('published', true)
+            ->published()
             ->orderByDesc('date')
             ->orderByDesc('id');
     }

@@ -35,7 +35,7 @@ class BreakingNewsQuery
         $rows = BreakingNews::query()
             ->where('published', true)
             ->with([
-                'news' => fn ($q) => $q->select(['id', 'category_id', 'slug_key']),
+                'news' => fn ($q) => $q->select(['id', 'category_id', 'slug_key'])->published(),
                 'news.category' => fn ($q) => $q->select(NewsListResource::CATEGORY_COLUMNS),
                 'news.category.parentRecursive' => fn ($q) => $q->select(NewsListResource::CATEGORY_COLUMNS),
                 'news.category.parentRecursive.parent' => fn ($q) => $q->select(NewsListResource::CATEGORY_COLUMNS),

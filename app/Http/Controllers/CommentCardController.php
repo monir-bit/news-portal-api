@@ -32,7 +32,7 @@ class CommentCardController extends Controller
         $currentCard = CommentNewsCard::with('news.category.parentRecursive')
             ->where('id', $id)
             ->whereHas('news', function ($query) {
-                $query->where('published', true);
+                $query->published();
             })
             ->first();
 
@@ -45,7 +45,7 @@ class CommentCardController extends Controller
 
         $othersCard = CommentNewsCard::with('news.category.parentRecursive')
             ->whereHas('news', function ($query) {
-                $query->where('published', true);
+                $query->published();
             })
             ->where('created_at', '>=', now()->subDays(30))
             ->where('id', '!=', $id)
